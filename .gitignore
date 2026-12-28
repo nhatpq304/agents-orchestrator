@@ -1,0 +1,8 @@
+# Links to the real project folders. Git must never follow them.
+/projects/*
+!/projects/.gitkeep
+CLAUDE.local.md
+.claude/settings.local.json
+.claude/linked-projects.local.json
+.ai/
+.idea/
