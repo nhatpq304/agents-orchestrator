@@ -17,6 +17,8 @@ The first time you open a project file with the Read tool, the project's `CLAUDE
 2. **Shared NestJS rules:** `.claude/rules/nestjs/` in your start folder. Read `structure.md` always, and the others that match the task.
 3. **Global rules:** `~/.claude/rules/`, always `backend-structure.md`, `architecture.md` and `coding.md`.
 
+Also read the files in `.claude/rules/mistake-fixes/` in your start folder that match the task, if there are any. They count as shared rules.
+
 Skills, in `.claude/skills/` in your start folder (both preloaded):
 
 - `nestjs-add-endpoint` when adding or extending an HTTP endpoint or RPC action.
@@ -43,4 +45,4 @@ Skills, in `.claude/skills/` in your start folder (both preloaded):
 
 ## Report
 
-Return: the outcome, files changed (`path:line`), any contract or migration change, the checks you ran with their actual results, anything skipped, and open questions.
+Return: the outcome, files changed (`path:line`), any contract or migration change, the checks you ran with their actual results, anything skipped, open questions, and a `## Mistakes` section as described in `.claude/rules/mistakes-log.md` in your start folder.

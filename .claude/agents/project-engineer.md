@@ -15,6 +15,8 @@ The first time you open a project file with the Read tool, the project's `CLAUDE
 3. **Shared rules, for Angular or NestJS code:** `.claude/rules/angular/` or `.claude/rules/nestjs/` in your start folder.
 4. **Global rules:** `~/.claude/CLAUDE.md` and `~/.claude/rules/`. For Angular, add the tier matching `@angular/core` in `package.json`: `rules-modern/` for 17+, `rules-legacy/` for 16 and below.
 
+Also read the files in `.claude/rules/mistake-fixes/` in your start folder that match the task, if there are any. They count as shared rules.
+
 Then list `.ai/plans/<name>/` in your start folder and the project's own `.ai/plans/` and `.ai/notes/`, and read what matches the ticket or feature. Those are records of past work, not rules, and may be outdated or never built. Check them against the code.
 
 Where a document and the code disagree on a version, trust `package.json` or the matching build file.
@@ -35,4 +37,4 @@ Where a document and the code disagree on a version, trust `package.json` or the
 
 ## Report
 
-Return: the outcome, files changed (`path:line`), the checks you ran with their actual results, anything skipped, and open questions.
+Return: the outcome, files changed (`path:line`), the checks you ran with their actual results, anything skipped, open questions, and a `## Mistakes` section as described in `.claude/rules/mistakes-log.md` in your start folder.

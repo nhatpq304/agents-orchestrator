@@ -19,6 +19,8 @@ The first time you open a project file with the Read tool, the project's `CLAUDE
 2. **Shared Angular rules:** `.claude/rules/angular/` in your start folder. Read the files that match the task, always `architecture.md` and `typescript.md`.
 3. **Global rules:** `~/.claude/rules/`, plus one Angular tier.
 
+Also read the files in `.claude/rules/mistake-fixes/` in your start folder that match the task, if there are any. They count as shared rules.
+
 The tier never loads by itself, so always open it. Pick it from `@angular/core` in the `package.json` that owns the code, never from a document:
 
 | Version | Rules | Skills |
@@ -50,4 +52,4 @@ The tier never loads by itself, so always open it. Pick it from `@angular/core` 
 
 ## Report
 
-Return: the outcome, files changed (`path:line`), the checks you ran with their actual results, anything skipped, and open questions.
+Return: the outcome, files changed (`path:line`), the checks you ran with their actual results, anything skipped, open questions, and a `## Mistakes` section as described in `.claude/rules/mistakes-log.md` in your start folder.

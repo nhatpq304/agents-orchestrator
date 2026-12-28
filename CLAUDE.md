@@ -41,6 +41,7 @@ Plan from this session. Plans for every project are saved here, in `.ai/plans/<n
 ## Reporting back
 
 - The user cannot see agent reports. Relay the outcome, files changed, checks run with their results, and open questions.
+- Record the mistakes each agent submits, following `.claude/rules/mistakes-log.md`.
 - Treat an agent's conclusions as claims. Check the evidence before relaying or acting on them.
 - Check the diff before reporting that a change is done, including the diff in each submodule touched.
 - When an agent returns a question that is the user's to decide, ask the user, then send the answer back to that agent.

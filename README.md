@@ -36,6 +36,7 @@ Agents do not commit, push, deploy or open a PR unless you ask for it in that ta
 | `/docker-prune` | stop all containers and prune Docker, for the whole machine |
 | `/nestjs-add-endpoint` | add or extend an endpoint |
 | `/nestjs-review` | review NestJS code |
+| `/review-mistakes` | turn the mistake logs into rules and mark them done |
 
 ## Local files
 
@@ -57,13 +58,16 @@ CLAUDE.md              coordinator instructions
   agents/              sub-agent definitions
   hooks/               blocks file edits outside this repo and its linked projects
   rules/delegation.md  how work is split between agents, and the work log
+  rules/mistakes-log.md  how agents submit mistakes and where they are recorded
   rules/no-names.md    keeps real names out of committed files
   rules/plans.md       where plans go, how they are named and what they contain
+  rules/mistake-fixes/ rules made from the mistake logs by `/review-mistakes`
   rules/angular/       shared Angular rules
   rules/nestjs/        shared NestJS rules
   skills/              skills listed above
   settings.json        registers the hook
 .ai/plans/<project>/   plan and work log for each feature (not committed)
+.ai/mistakes/<project>/  mistake logs, `.done.md` once resolved (not committed)
 projects/              links to the real projects (only .gitkeep is committed)
 ```
 
