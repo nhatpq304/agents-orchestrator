@@ -13,6 +13,7 @@ is not already in context; skip one that does not exist in the project:
 - `~/.claude/rules-modern/angular-class.md` - class shape, member ordering, lifecycle
 - `~/.claude/rules-modern/angular-component.md` - decorator, `input()`/`output()`, host, coerced inputs
 - `~/.claude/rules-modern/template.md` - control flow, attribute ordering, bindings
+- `.claude/rules/angular/` in the start folder, if it exists - shared Angular rules: read the files that match the output. Project rules win over them
 - `@.claude/rules/angular.md` - project selector prefixes, project tokens, `StrOrBool`/`StrOrNum`
 - `@.claude/rules/reactive.md` - signals, `takeUntilDestroyed`
 - `@.claude/rules/naming.md` - reactive `$` suffix, helper suffixes
@@ -32,7 +33,6 @@ Infer the target workspace project (and thus selector prefix) from the file path
 Include only the members the feature actually needs - do not pad with unused lifecycle hooks,
 subjects, derived signals, or example host bindings.
 
-## Output format
+## Report
 
-Show each file in a separate code block with the filename as a comment on the first line.
-After all files, list any assumptions made (e.g. inferred selector prefix, inferred layer).
+Create the files in the project. Do not print their contents. Then list the files created and any assumptions made (e.g. inferred selector prefix, inferred layer).

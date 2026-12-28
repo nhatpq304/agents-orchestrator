@@ -16,6 +16,7 @@ Backend only.
 - Message types live in a shared library that both apps import. Never declare the same payload twice.
 - When handlers dispatch on an `action`, extend that union and its handler together.
 - Keep the project's reply envelope, and turn a failed reply into the matching HTTP error in the gateway.
+- Without an envelope, throw `RpcException` in a handler. Never let an `HttpException` out of one: the caller only sees "Internal server error".
 - A new endpoint usually touches the shared payload, the service handler, the gateway service, and the controller with its DTO.
 
 ## Events

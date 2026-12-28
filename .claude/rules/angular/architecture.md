@@ -39,6 +39,7 @@ Keep the extension (`.ts` or `.d.ts`) the project already uses; a new project us
 
 ## HTTP
 
-- API classes live in `core/` and are the only place that injects `HttpClient`.
+- API classes live in `core/` and are the only place that injects `HttpClient` or calls `httpResource`.
+- Use `httpResource` for reads only, and do not introduce it while the installed Angular version marks it `@experimental`.
 - They return DAO types, never a raw `HttpResponse` or untyped JSON.
-- Convert DAO to VO before data reaches a component. Never import a DAO in the presentation layer.
+- Convert DAO to VO in the service or store that calls the API class, before data reaches a component. Never import a DAO in the presentation layer.

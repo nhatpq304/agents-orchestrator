@@ -15,7 +15,8 @@ Frontend only. General RxJS rules are in the global `rxjs.md`.
 
 - `signal()` for mutable local state, `computed()` for derived state.
 - `linkedSignal()` (19+) for mutable state that resets when its source changes.
-- `effect()` only for real side effects such as logging or DOM interop, never to keep signals in sync.
+- `effect()` only for real side effects such as logging or browser storage, never to keep signals in sync.
+- `afterRenderEffect()` for DOM work that depends on signals, where the installed version has it.
 - `toSignal()` to bring an Observable into the signal graph.
 - Update with `set()` or `update()`; `mutate()` no longer exists.
 

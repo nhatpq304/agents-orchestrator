@@ -54,9 +54,7 @@ Do NOT restate rules here - defer to them.
 ```
 Presentation  ->  VO                   components, directives, pipes
      |
-Business      ->  VO                   stores: call services, never see a DAO
-     |
-              ->  DAO in, VO out       services: call the API classes and convert
+Business      ->  DAO in, VO out       services and stores: call the API classes and convert
      |
 Data          ->  DAO                  API classes, browser storages
 ```
@@ -66,7 +64,7 @@ Data          ->  DAO                  API classes, browser storages
 The invariants this skill checks (each pairs 1:1 with a detection pattern below):
 
 1. A component / directive / pipe NEVER imports directly from DATA_FOLDER
-2. A DAO_MARKER type NEVER appears in MODULES_FOLDER, SHARED_FOLDER, or STORES_FOLDER, except inside services and converters. A service calls the API class, converts, and exposes only VOs; a store calls services and never sees a DAO
+2. A DAO_MARKER type NEVER appears in MODULES_FOLDER, SHARED_FOLDER, or STORES_FOLDER, except inside services, stores and converters. A service or store that calls an API class converts the result and exposes only VOs
 3. A store NEVER imports from MODULES_FOLDER
 4. `HttpClient` is ONLY injected in DATA_FOLDER API classes
 5. Raw HTTP responses / untyped JSON NEVER leave DATA_FOLDER
@@ -82,7 +80,7 @@ Use grep to find violations. Substitute placeholders with values from the projec
 Pattern: `from ['"].*<DATA_FOLDER basename>\/.*api['"]` in any `*.component.ts` / `*.directive.ts` / `*.pipe.ts`
 
 **2. DAO type leaking outside data layer**
-Pattern: `grep -nE '[A-Za-z0-9_]*DAO_MARKER\b'` in any `*.ts` / `*.html` file outside DATA_FOLDER, skipping `*.converter.ts` and `*.spec.ts`. In a `*.store.ts`, every hit is a violation. In a `*.service.ts`, a hit is a violation only when the type is in a `public` member's type, parameters or return type
+Pattern: `grep -nE '[A-Za-z0-9_]*DAO_MARKER\b'` in any `*.ts` / `*.html` file outside DATA_FOLDER, skipping `*.converter.ts` and `*.spec.ts`. In a `*.service.ts` or `*.store.ts`, a hit is a violation only when the type is in the store's state, or in a `public` member's type, parameters or return type
 
 **3. Store importing from modules folder**
 Pattern: `from ['"].*<MODULES_FOLDER basename>\/` in any `*.store.ts`
@@ -94,7 +92,7 @@ Pattern: `inject(HttpClient)` or `HttpClient` in constructor outside DATA_FOLDER
 Pattern: `grep -nE '\.(get|post|put|patch|delete)(\(|<(any|unknown|object|Object)>)|Observable<(any|unknown|object|Object|HttpResponse<)'` in DATA_FOLDER. Read each hit: only `HttpClient` calls and API method return types count. A call with no type argument is fine when the method returns `Observable<void>`
 
 **6. Conversion outside a converter**
-No single pattern. In each `*.service.ts` that check 2 hits, read where the DAO is mapped: building a VO or PayloadDAO inline (e.g. `map(dao => ({ ... }))`) instead of calling a `*Converter` function is a violation
+No single pattern. In each `*.service.ts` and `*.store.ts` that check 2 hits, read where the DAO is mapped: building a VO or PayloadDAO inline (e.g. `map(dao => ({ ... }))`) instead of calling a `*Converter` function is a violation
 
 **7. Cross-app import** - skip if APP_NAMES has fewer than 2 entries
 For each pair (a, b) of distinct entries in APP_NAMES:

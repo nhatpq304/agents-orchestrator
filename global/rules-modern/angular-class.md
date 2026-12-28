@@ -20,8 +20,8 @@ Rules for any Angular-shaped class: components, directives, pipes, services, sto
   readonly #myService = inject(MyService);
   ```
 - Control dependency scope - provide as close as possible (component-level preferred over root where appropriate).
-- Singleton services: `providedIn: 'root'`.
-- **Never access `window` or `document` directly.** Use `DOCUMENT` from `@angular/common` for `document`. For `window`, each project must declare its own `InjectionToken` (Angular provides no built-in).
+- Singleton services: `providedIn: 'root'`. On Angular 22+, use the `@Service` decorator for new ones.
+- **Never access `window` or `document` directly.** Use `DOCUMENT` from `@angular/core` for `document` (from `@angular/common` in versions where core does not export it). For `window`, each project must declare its own `InjectionToken` (Angular provides no built-in).
 - Avoid prop drilling - when an input would pass through 2+ intermediate components that don't use it themselves, provide the value via DI (service or InjectionToken at the appropriate component level) instead of drilling inputs down the tree.
 
 ## HTTP / Data Layer

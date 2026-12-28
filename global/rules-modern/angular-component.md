@@ -11,6 +11,7 @@ For template rules, see `template.md`.
 
 ## Component Basics
 
+- Keep the type suffix in file and class names (`user-card.component.ts`, `UserCardComponent`), and likewise for directives, pipes and services, even where the Angular CLI leaves it out. Rules and reviews find files by it.
 - Always standalone. On Angular 19+ omit `standalone: true`, because it is the default. On 17-18 set it explicitly, because the default there is `false`.
 - Always `changeDetection: ChangeDetectionStrategy.OnPush`.
 - Use `host` object in `@Component`/`@Directive` decorator for all host bindings and listeners. **Never use `@HostBinding` or `@HostListener` decorators.**
@@ -51,7 +52,7 @@ For template rules, see `template.md`.
 
 ## Forms
 
-- Always use **Reactive Forms** - never template-driven forms (`ngModel` in forms).
+- Use **Reactive Forms** - never template-driven forms (`ngModel` in forms). On Angular 22+, new forms may use Signal Forms; below 22 they are experimental, so do not.
 - Build forms with `NonNullableFormBuilder` (`inject(NonNullableFormBuilder)`) - never `FormBuilder` with `{ nonNullable: true }` repeated on every control. Use a nullable control (`FormControl<T | null>`) only when that specific control genuinely needs to be nullable (e.g. a typeahead with no initial selection).
 - Validators live in `*.validator.ts` files - one exported validator per file.
 

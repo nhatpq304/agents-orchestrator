@@ -7,6 +7,16 @@ paths:
   - "**/*.behavior.ts"
   - "**/*.handler.ts"
   - "**/*.repository.ts"
+  - "**/backend/**/*.service.ts"
+  - "**/backend-services/**/*.service.ts"
+  - "**/data-api/**/*.service.ts"
+  - "**/gateway/**/*.service.ts"
+  - "**/service/src/**/*.service.ts"
+  - "**/engine/src/**/*.service.ts"
+  - "**/*-engine/src/**/*.service.ts"
+  - "**/*-service/src/**/*.service.ts"
+  - "**/*-backend/src/**/*.service.ts"
+  - "**/*backend-common/src/**/*.service.ts"
 ---
 
 # NestJS - Structure

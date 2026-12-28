@@ -12,7 +12,7 @@ For component class structure, see `angular-component-legacy.md`.
 
 **Critical: Never call methods in template bindings for values.**
 
-Binding expressions run on every change detection cycle - often 100+ times per second during interaction. A method in a binding recomputes every time, creates fresh references on each call (breaking `OnPush` equality checks downstream), and hides enormous cumulative work behind cheap-looking syntax. Precompute in `ngOnChanges` / `ngOnInit`, or expose a derived `Observable` and consume via the `async` pipe.
+Binding expressions run every time Angular checks the component. A method in a binding recomputes on each check, creates fresh references on each call (breaking `OnPush` equality checks downstream), and hides enormous cumulative work behind cheap-looking syntax. Precompute in `ngOnChanges` / `ngOnInit`, or expose a derived `Observable` and consume via the `async` pipe.
 
 ```html
 <!-- wrong -->

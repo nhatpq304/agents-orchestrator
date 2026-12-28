@@ -18,8 +18,8 @@ Describe the project's architectural conventions here - three-layer, feature mod
 
 <!--
 Strictly enforce the Three-Layer Architecture:
-- **Presentation Layer**: Components, Directives, Pipes - communicate via **VO** (`.model.d.ts`)
-- **Business Layer**: Services call the API classes, convert **DAO** (`.dao.d.ts`) to **VO** and expose only VOs; Stores call Services and never use a DAO
+- **Presentation Layer**: Components, Directives, Pipes - communicate via **VO** (`.model.ts`)
+- **Business Layer**: Services and Stores call the API classes, convert **DAO** (`.dao.ts`) to **VO** and expose only VOs
 - **Data Layer**: API classes, Browser Storages - communicate via **DAO**
 -->
 
@@ -37,6 +37,6 @@ Project-specific conventions that override or extend the global rules live in `.
 ## Available Skills
 
 <!--
-- Generating a component → use gen-component skill
-- Writing a DAO-to-VO converter → use gen-converter skill
+- Generating a component → use the angular-gen-component skill
+- Writing a DAO-to-VO converter → use the angular-gen-converter skill
 -->

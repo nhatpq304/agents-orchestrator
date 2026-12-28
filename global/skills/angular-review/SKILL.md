@@ -41,6 +41,11 @@ Every `*.scss` / `*.css` / `*.sass` file:
 - `~/.claude/rules/styles/styles.md`
 - `@.claude/rules/scss.md`
 
+**Shared Angular rules, if the start folder has `.claude/rules/angular/`:**
+
+For each reviewed file, apply every file there whose `paths` match it. They win over the `~/.claude/` rules, and project-local rules win over them.
+A pattern below marked **Project** also applies when the shared file of the same topic has the rule (`architecture.md` there covers `patterns.md`).
+
 **In addition, apply the following based on the reviewed file's type:**
 
 | File type | Additional rule files |
@@ -73,8 +78,8 @@ For each non-constructor method, grep its body for `this`. Zero references → v
 - Methods returning `boolean` whose name doesn't start with `is` / `has` / `check` → violation.
 
 ### D4. Verb-first method names - `coding.md`
-Methods/functions whose name begins with `on` (e.g., `onClick`, `onSubmit`, `onLoaded`) where the method is **not** a template event-handler bound to an output → violation. Rename to a verb-first form.
-Also flag functions/methods whose **first camelCase word is a preposition, not a verb** - match `^(to|of|for|with|from|by|in|at)[A-Z]` (e.g. `toFieldType`, `forBranch`, `withDefaults`) → violation; the name must lead with a verb describing the *operation* (`resolveFieldType`, `parseX`, `buildX`, `mapX`), not the consumer/target. The `[A-Z]` boundary avoids false positives like `format`, `inject`, `index`, `inform`. **Exempt** the established DAO↔VO converter pattern `*Converter` (e.g. `projectDAOToProjectModelConverter`), where the embedded `To` is convention, and boolean functions using `is`/`has`/`check` (see D3).
+Methods/functions whose name begins with `on` (e.g., `onClick`, `onSubmit`, `onLoaded`) → violation, template event handlers included. Rename to a verb-first form.
+Also flag functions/methods whose **first camelCase word is a preposition, not a verb** - match `^(to|of|for|with|from|by|in|at)[A-Z]` (e.g. `toFieldType`, `forBranch`, `withDefaults`) → violation; the name must lead with a verb describing the *operation* (`resolveFieldType`, `parseX`, `buildX`, `mapX`), not the consumer/target. The `[A-Z]` boundary avoids false positives like `format`, `inject`, `index`, `inform`. **Exempt** converter functions in `*.converter.ts`, which are named `{sourceToTarget}`, and boolean functions using `is`/`has`/`check` (see D3).
 
 ### D5. Typed constants instead of `enum` - `typescript-types.md`
 Grep: `\b(const\s+)?enum\b` in any `*.ts` file → violation.

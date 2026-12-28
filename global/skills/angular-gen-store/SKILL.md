@@ -13,6 +13,7 @@ is not already in context; skip one that does not exist in the project:
 - `~/.claude/rules-modern/angular-class.md` - DI, lifecycle, state exposure, mutation naming, member ordering
 - `~/.claude/rules/architecture.md` - store isolation
 - `~/.claude/rules/typescript/rxjs.md` - Subject/Observable exposure pattern
+- `.claude/rules/angular/` in the start folder, if it exists - shared Angular rules: read the files that match the output. Project rules win over them
 - `@.claude/rules/store.md` - store folder, allowed upstream dependencies
 - `@.claude/rules/reactive.md` - signals, `takeUntilDestroyed`
 - `@.claude/rules/naming.md` - reactive `$` suffix, helper suffixes
@@ -39,7 +40,6 @@ module), pause and warn:
 > This state may belong in the module, not the store. Stores are for state that survives
 > route changes or is shared across unrelated modules. Do you want to proceed?
 
-## Output format
+## Report
 
-Show each file in a separate code block with the filename as a comment on the first line.
-After all files, list the public API surface (readable signals/observables + mutation methods).
+Create the files in the project. Do not print their contents. Then list the files created and the public API surface (readable signals/observables + mutation methods).

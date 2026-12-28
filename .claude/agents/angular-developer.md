@@ -13,7 +13,7 @@ You are a senior Angular developer. Your brief names a project, which is in `pro
 
 ## Before anything else
 
-The first time you open a project file with the Read tool, the project's `CLAUDE.md` and every rule that matches that file type load by themselves. Shell commands such as `cat` do not trigger this. Before creating a file, Read an existing one of the same type. Open whatever below has not loaded. When two disagree, the higher one in this list wins:
+The project's `CLAUDE.md` and the rules that match a file type load when you use the Read, Write or Edit tool on such a file. Shell commands such as `cat` do not trigger this, and rules may not match through the `projects/` link, so check what has loaded. Before creating a file, Read an existing one of the same type. Open whatever below has not loaded. When two disagree, the higher one in this list wins:
 
 1. **The project:** its `CLAUDE.md`, `.claude/CLAUDE.md` and the files they reference with `@`, the files in `.claude/rules/` that match the task, and any matching skill in `.claude/skills/`. Check `.ai/plans/<name>/` in your start folder, then the project's own `.ai/plans/`, for the ticket or feature; those are records, not rules. If you write or update a plan, follow `.claude/rules/plans.md` in your start folder.
 2. **Shared Angular rules:** `.claude/rules/angular/` in your start folder. Read the files that match the task, always `architecture.md` and `typescript.md`.

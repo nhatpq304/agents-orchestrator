@@ -17,7 +17,7 @@ paths:
 - **Derive types from existing ones.** Before declaring a new type, check whether it can be expressed using built-in utility types: `Omit`, `Pick`, `Partial`, `Required`, `Readonly`, `Record`, `Exclude`, `Extract`, `NonNullable`, `ReturnType`, `Parameters`, `Awaited`. A derived type stays in sync when the source changes; a duplicated one doesn't.
 - **Derive types from values** via `typeof` when a constant is the source of truth:
   `type Status = (typeof StatusConst)[keyof typeof StatusConst]`
-- **No runtime `typeof` checks** (`typeof value === 'string'`). Type the value and let TypeScript check it; default a missing value with `??`. Type-level `typeof`, as above, is fine.
+- **No runtime `typeof` checks** (`typeof value === 'string'`). Type the value and let TypeScript check it; default a missing value with `??`. Type-level `typeof`, as above, is fine. **Exception:** narrowing an `unknown` value where it enters the app from outside.
 
 ## External-Boundary Types
 

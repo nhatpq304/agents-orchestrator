@@ -46,14 +46,16 @@ Rules for any Angular-shaped class in legacy projects: components, directives, p
 
 ## Async - Observable over Promise
 
-- Default to `Observable` for any async value produced inside the app (services, guards, components). Consume via the `async` pipe in templates and the `takeUntil(destroy$)` pattern in classes.
+- Default to `Observable` for any async value produced inside the app (services, guards, components). Consume via the `async` pipe in templates and the pattern in *Subscription Management* in classes.
 - `Promise` is allowed only at non-Angular boundaries where the source is already Promise-based: dynamic `import()`, `navigator.clipboard`, `FileReader`, third-party SDKs, `APP_INITIALIZER` bootstrapping.
 - Do not wrap an Observable in `firstValueFrom()` / `.toPromise()` just to `await` it in app code - compose with operators instead.
 - Never expose a `Promise` from a public method of a service or API class.
 
 ## Subscription Management
 
-Use the `takeUntil(destroy$)` pattern with a private `Subject<void>`, teardowned in `ngOnDestroy`.
+**On Angular 16**: use `takeUntilDestroyed(this.#destroyRef)` in new code, with `readonly #destroyRef = inject(DestroyRef)`.
+
+**On Angular < 16**: use the `takeUntil(destroy$)` pattern with a private `Subject<void>`, completed in `ngOnDestroy`.
 
 ```typescript
 readonly #destroy$ = new Subject<void>();

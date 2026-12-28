@@ -136,7 +136,7 @@ A project's `CLAUDE.md` can pull additional rule files into context with `@impor
 
 ### Precedence on conflict
 
-When a project-local rule conflicts with a global rule, **the project-local rule wins**. This is how a project encodes its specific conventions on top of the universal defaults - for example, a project's `naming.md` can add an Angular-specific exception that overrides the global naming rule.
+The global `CLAUDE.md` says **the project-local rule wins** over a global one. Claude Code does not enforce that order: it loads both and may follow either, so avoid conflicts and state an override explicitly. This is how a project encodes its specific conventions on top of the universal defaults - for example, a project's `naming.md` can add an Angular-specific exception that overrides the global naming rule.
 
 ### Skills auto-invoke via their `description`
 

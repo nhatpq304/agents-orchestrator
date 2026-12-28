@@ -12,7 +12,7 @@ For component class structure and host directives, see `angular-component.md`.
 
 **Critical: Never call methods in template bindings for values.**
 
-Binding expressions run on every change detection cycle - often 100+ times per second during interaction. A method in a binding recomputes every time, creates fresh references on each call (breaking `OnPush` equality checks downstream), and hides enormous cumulative work behind cheap-looking syntax. Use `computed()`, signals, or `toSignal()` to derive the value once and bind the signal.
+Binding expressions run every time Angular checks the component. A method in a binding recomputes on each check, creates fresh references on each call (breaking `OnPush` equality checks downstream), and hides enormous cumulative work behind cheap-looking syntax. Use `computed()`, signals, or `toSignal()` to derive the value once and bind the signal.
 
 ```html
 <!-- wrong -->

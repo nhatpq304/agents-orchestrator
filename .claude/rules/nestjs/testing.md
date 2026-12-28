@@ -7,6 +7,16 @@ paths:
   - "**/*.handler.spec.ts"
   - "**/*.repository.spec.ts"
   - "**/*.helper.spec.ts"
+  - "**/backend/**/*.service.spec.ts"
+  - "**/backend-services/**/*.service.spec.ts"
+  - "**/data-api/**/*.service.spec.ts"
+  - "**/gateway/**/*.service.spec.ts"
+  - "**/service/src/**/*.service.spec.ts"
+  - "**/engine/src/**/*.service.spec.ts"
+  - "**/*-engine/src/**/*.service.spec.ts"
+  - "**/*-service/src/**/*.service.spec.ts"
+  - "**/*-backend/src/**/*.service.spec.ts"
+  - "**/*backend-common/src/**/*.service.spec.ts"
 ---
 
 # NestJS - Testing

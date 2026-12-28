@@ -50,6 +50,6 @@ Avoid deeply nested branches. Two levels of `if` / `for` / `while` nesting is no
 ## Naming
 
 - **Identifiers must be self-explanatory.** A name is a contract; don't break it with abbreviations or generic labels like `data`, `info`, `manager`.
-- **Regular functions start with a verb.** Name for what the function *does*, not what triggers it. No `onSomething` pattern for functions or methods.
+- **Regular functions start with a verb.** Name for what the function *does*, not what triggers it. No `onSomething` pattern for functions or methods. **Exception:** a more specific rule that sets a name pattern, such as for converters or arrow function constants.
 - **Boolean properties/variables** prefix with `is` or `has`.
 - **Boolean methods/functions** prefix with `is`, `has`, or `check`.

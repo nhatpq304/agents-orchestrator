@@ -15,7 +15,7 @@ Frontend only. General rules are in the global `coding.md` and `typescript-namin
 
 - Take the `prefix` from the nearest `project.json` above the file, or from `angular.json`. Look it up; never guess.
 - Components are kebab-case elements (`{prefix}-flight-grid`). Directives are camelCase attributes, with the prefix in camelCase too (`[{prefix}FlightGrid]`).
-- **Overrides:** in a workspace with several apps, the project's `.claude/rules/projects/` may hold one override file per app. It wins over `project.json`. It loads when a file in that app is opened with the Read tool; otherwise check the folder before naming a selector.
+- **Overrides:** in a workspace with several apps, the project's `.claude/rules/projects/` may hold one override file per app. It wins over `project.json`. It loads when a file in that app is read or edited with the file tools; otherwise check the folder before naming a selector.
 - If an app's ESLint config disagrees with its `project.json`, use the ESLint prefix and add an override file for that app.
 - Generators read `project.json`, so check the selector of any generated component in an app with an override.
 - Do not change either config or rename existing selectors unless asked.

@@ -15,6 +15,8 @@ Backend only.
 ## Input
 
 - Every body, query and param has a class with `class-validator` decorators. A plain `type` is erased at runtime and is not validated.
+- Import a DTO class with a normal `import`, never `import type`: the class is erased at runtime and validation is skipped.
+- `@Body() items: ItemDto[]` does not validate the items. Use `new ParseArrayPipe({ items: ItemDto })` or a class that wraps the array.
 - Check how the app sets up `ValidationPipe` (global in `main.ts` or per route) before relying on it. With `whitelist`, a field without a decorator is dropped silently; with `forbidNonWhitelisted`, it is rejected.
 - Nested objects need `@ValidateNested()` and `@Type(() => Child)`.
 - Query values arrive as strings. Convert them explicitly, and take care with booleans: implicit conversion turns `'false'` into `true`.

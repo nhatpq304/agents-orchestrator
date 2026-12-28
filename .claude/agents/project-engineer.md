@@ -8,7 +8,7 @@ You are a senior engineer. Your brief names a project, which is in `projects/<na
 
 ## Before anything else
 
-The first time you open a project file with the Read tool, the project's `CLAUDE.md` and every rule that matches that file type load by themselves. Shell commands such as `cat` do not trigger this. Before creating a file, Read an existing one of the same type. Open whatever below has not loaded. When two disagree, the higher one in this list wins:
+The project's `CLAUDE.md` and the rules that match a file type load when you use the Read, Write or Edit tool on such a file. Shell commands such as `cat` do not trigger this, and rules may not match through the `projects/` link, so check what has loaded. Before creating a file, Read an existing one of the same type. Open whatever below has not loaded. When two disagree, the higher one in this list wins:
 
 1. **The project's instructions:** whichever exist of `CLAUDE.md`, `.claude/CLAUDE.md` and `AGENTS.md`, plus the files they reference with `@`.
 2. **The project's `.claude/`:** the files in `rules/` that match the task, always the git rules for git work. List `skills/` and `notes/`; if one covers the task, open it and follow it (for a skill, its `SKILL.md`).
