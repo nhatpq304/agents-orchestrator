@@ -49,7 +49,7 @@ Every plan ends its implementation part with the tasks the agents will run:
 ```
 
 - `Edits` lists every file or folder the task changes, specs and translation files included.
-- `delegation.md` decides which tasks run in parallel. For the others, put the earlier task in `After`.
+- `delegation.md` decides which tasks run in parallel. For the others, put the earlier task in `After`. A task in `After` counts as finished only when its review has passed.
 - When a shared file has one owner, list it only in the owner's `Edits`.
 - When a plan has both frontend and backend tasks, it has a `## Contract` section: endpoint or message, inputs with defaults, response and errors.
 

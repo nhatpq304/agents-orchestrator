@@ -50,9 +50,20 @@ Say this in each brief:
 - Run only the specs for its own files, not the full suite.
 - Do not change git state, install packages or edit files outside the task.
 
+## Review Before the Next Step
+
+An agent's "done" is a claim. Do not start a task that depends on it, commit, or report it as done until its outcome is reviewed.
+
+- The coordinator reviews by default: read the actual diff, not only the report, and compare it with the brief, the plan and the contract. Confirm that the check named in the brief ran and passed.
+- Give the review to another agent when the diff is large, risky (migrations, auth, data loss) or needs stack knowledge. Never use the agent that wrote it. Give it the diff, the plan and the contract, not your own opinion, and tell it not to edit.
+- For an investigation, check the evidence behind the conclusions the next step relies on.
+- If the review finds a problem, send it back to the same agent, then review the fix. The next step waits.
+- Tasks running in parallel do not wait for each other's review. Only the tasks that depend on the reviewed one do.
+- Log the result, passed or failed, before starting the next step.
+
 ## After
 
-- When all agents are done, review the combined diff against the plan and the contract, then have the full suites run once.
+- When all tasks are reviewed, review the combined diff against the plan and the contract, then have the full suites run once.
 - After three failed attempts at the same task, stop and report to the user.
 
 ## Work Log
@@ -68,6 +79,7 @@ Keep one `log.md` per feature or ticket, next to its `plan.md`. Without a plan, 
 | 2026-01-15 09:40 +0700 | user | Approved the plan, terminal track |
 | 2026-01-15 09:41 +0700 | nestjs-developer | Started: export endpoint |
 | 2026-01-15 09:52 +0700 | nestjs-developer | Done: 6 files, 35 tests passed |
+| 2026-01-15 09:58 +0700 | coordinator | Review passed: export endpoint |
 ```
 
 - Add a line when it happens: a user decision, an agent started, finished, blocked or failed, a review result, a contract change, a commit, a push, a PR.
