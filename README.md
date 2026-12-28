@@ -10,12 +10,12 @@ Needs Claude Code, Git and Node.js (for the edit hook). The commands below are f
 
    ```
    <parent>/
-     agents/       this repo
+     <this repo>/
      <project>/    a real project folder
    ```
 
 2. Install the global Claude config in `~/.claude/`. The agents use its rules and its `ng-*` skills.
-3. Start Claude Code in this folder and run `/add-project` for each project. It creates the link, registers the project and sets up its Claude config.
+3. Start Claude Code in this folder and run `/add-project` for each project. It creates the link, registers the project in the local files below and sets up its Claude config.
 4. Restart the session.
 
 ## Usage
@@ -26,7 +26,7 @@ Start Claude Code in this folder and describe the task. The coordinator picks th
 |---|---|---|
 | `angular-developer` | Opus | Angular code and frontend specs |
 | `nestjs-developer` | Opus | NestJS code, persistence, migrations and backend specs |
-| `project-engineer` | Sonnet | investigation, git, Docker, tickets and PRs, other stacks, small full-stack changes |
+| `project-engineer` | Opus | investigation, git, Docker, tickets and PRs, other stacks, small full-stack changes |
 
 Agents do not commit, push, deploy or open a PR unless you ask for it in that task.
 
@@ -37,11 +37,22 @@ Agents do not commit, push, deploy or open a PR unless you ask for it in that ta
 | `/nestjs-add-endpoint` | add or extend an endpoint |
 | `/nestjs-review` | review NestJS code |
 
+## Local files
+
+Git ignores these, so a fresh clone does not have them. `/add-project` fills them in.
+
+| File | Holds |
+|---|---|
+| `CLAUDE.local.md` | the active project and the ignored ones |
+| `.claude/linked-projects.local.json` | folder names of the projects the edit hook allows, as a JSON array |
+| `.claude/settings.local.json` | absolute paths of the project folders Claude may open |
+
+Real names of projects, companies and people go only in these files and in `.ai/`, never in a committed file. See `.claude/rules/no-names.md`.
+
 ## Layout
 
 ```
 CLAUDE.md              coordinator instructions
-CLAUDE.local.md        active and ignored projects (not committed)
 .claude/
   agents/              sub-agent definitions
   hooks/               blocks file edits outside this repo and its linked projects
@@ -52,8 +63,6 @@ CLAUDE.local.md        active and ignored projects (not committed)
   rules/nestjs/        shared NestJS rules
   skills/              skills listed above
   settings.json        registers the hook
-  settings.local.json  local project folders (not committed)
-  linked-projects.local.json  project names the edit hook allows (not committed)
 .ai/plans/<project>/   plan and work log for each feature (not committed)
 projects/              links to the real projects (only .gitkeep is committed)
 ```
@@ -72,4 +81,4 @@ projects/              links to the real projects (only .gitkeep is committed)
 
 ## Edit hook
 
-`.claude/hooks/block-outside-edits.js` checks Claude's file-editing tools, not shell commands. It allows this repo, the projects listed in `.claude/linked-projects.local.json`, Claude's memory for this repo and its scratchpad.
+`.claude/hooks/block-outside-edits.js` checks Claude's file-editing tools, not shell commands. It allows this repo, the projects listed in `.claude/linked-projects.local.json`, Claude's memory for this repo and its scratchpad. If the list is missing, no project folder can be edited.
