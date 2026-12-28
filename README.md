@@ -58,6 +58,7 @@ CLAUDE.md              coordinator instructions
   agents/              sub-agent definitions
   hooks/               blocks file edits outside this repo and its linked projects
   rules/delegation.md  how work is split between agents, and the work log
+  rules/human-writing.md  how to write prose without AI patterns
   rules/mistakes-log.md  how agents submit mistakes and where they are recorded
   rules/no-names.md    keeps real names out of committed files
   rules/plans.md       where plans go, how they are named and what they contain
