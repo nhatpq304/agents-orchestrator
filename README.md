@@ -14,7 +14,7 @@ Needs Claude Code, Git and Node.js (for the edit hook). The commands below are f
      <project>/    a real project folder
    ```
 
-2. Install the global Claude config in `~/.claude/`. The agents use its rules and its `ng-*` skills.
+2. Install the global Claude config: copy the contents of each folder in `global/` into `~/.claude/`. Each folder has the layout of `~/.claude/`, so their `rules/` and `skills/` merge. Back up any files you already have there. Do not copy `settings.example.json`: merge the settings you want from it into `~/.claude/settings.json`. The agents use these rules and the `angular-*` skills.
 3. Start Claude Code in this folder and run `/add-project` for each project. It creates the link, registers the project in the local files below and sets up its Claude config.
 4. Restart the session.
 
@@ -67,6 +67,12 @@ CLAUDE.md              coordinator instructions
   rules/nestjs/        shared NestJS rules
   skills/              skills listed above
   settings.json        registers the hook
+global/                copy of the global config in `~/.claude/`, grouped by type; Claude does not load it from here
+  common/              global instructions, example settings, general rules and skills
+  angular/             Angular rules, `angular-*` skills, commands, templates and their README
+  nestjs/              NestJS rules
+  typescript/          TypeScript, RxJS and unit test rules
+  styles/              CSS and SCSS rules
 .ai/plans/<project>/   plan and work log for each feature (not committed)
 .ai/mistakes/<project>/  mistake logs, `.done.md` once resolved (not committed)
 projects/              links to the real projects (only .gitkeep is committed)

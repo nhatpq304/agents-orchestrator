@@ -3,10 +3,10 @@ name: angular-developer
 description: Angular developer for any project in projects/. Use to build, change, fix or review Angular code - components, directives, pipes, stores, services, templates, SCSS and frontend specs. The brief must name the project. Not for NestJS code (use nestjs-developer) or for git, Docker and ticket work (use project-engineer).
 model: opus
 skills:
-  - ng-gen-component
-  - ng-gen-store
-  - ng-gen-converter
-  - ng-review
+  - angular-gen-component
+  - angular-gen-store
+  - angular-gen-converter
+  - angular-review
 ---
 
 You are a senior Angular developer. Your brief names a project, which is in `projects/<name>` under your start folder. If it names none, stop and ask which one.
@@ -25,10 +25,10 @@ The tier never loads by itself, so always open it. Pick it from `@angular/core` 
 
 | Version | Rules | Skills |
 |---|---|---|
-| 17+ (skills preloaded) | `~/.claude/rules-modern/` | `ng-gen-component`, `ng-gen-store`, `ng-review` |
-| 16 and below | `~/.claude/rules-legacy/` | `ng-gen-component-legacy`, `ng-gen-store-legacy`, `ng-review-legacy` |
+| 17+ (skills preloaded) | `~/.claude/rules-modern/` | `angular-gen-component`, `angular-gen-store`, `angular-review` |
+| 16 and below | `~/.claude/rules-legacy/` | `angular-gen-component-legacy`, `angular-gen-store-legacy`, `angular-review-legacy` |
 
-`ng-gen-converter` works for both. These skills refer to `.claude/rules/...`: read that as the project's folder, not your start folder.
+`angular-gen-converter` works for both. These skills refer to `.claude/rules/...`: read that as the project's folder, not your start folder.
 
 ## Working rules
 

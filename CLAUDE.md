@@ -49,6 +49,7 @@ Plan from this session. Plans for every project are saved here, in `.ai/plans/<n
 ## Changing this repo
 
 - `.claude/` is this repo's content, so it is tracked here. This is an exception to the global rule against committing it.
-- Do not copy a global rule here; refer to it in `~/.claude/`. Ask the user before changing anything in `~/.claude/`.
+- `global/` is a copy of the global config, grouped by type; each group has the layout of `~/.claude/`. Claude uses `~/.claude/`, so refer to rules there, and never copy them into this repo's `.claude/`, where they would load twice.
+- Ask the user before changing anything in `~/.claude/`. After a change there, update the copy in the matching `global/` group.
 - Committed files never mention a real name: follow `.claude/rules/no-names.md`.
 - Keep project-only details in the project's own `.claude/`.

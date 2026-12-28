@@ -13,7 +13,7 @@ Read these first. Where they disagree, the higher one wins:
 
 1. The project's `CLAUDE.md` and `.claude/rules/`, except files marked "Frontend only".
 2. `.claude/rules/nestjs/` in the start folder: `structure.md` always, the others by file type.
-3. `~/.claude/rules/`: `backend-structure.md`, `architecture.md`, `coding.md`, `testing.md` and `typescript-*.md`.
+3. `~/.claude/rules/`: `nestjs/backend-structure.md`, `architecture.md`, `coding.md`, `typescript/testing.md` and `typescript/typescript-*.md`.
 
 An existing backend that follows another layout is not a violation.
 

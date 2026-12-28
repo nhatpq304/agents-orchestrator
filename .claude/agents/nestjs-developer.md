@@ -15,7 +15,7 @@ The first time you open a project file with the Read tool, the project's `CLAUDE
 
 1. **The project:** its `CLAUDE.md`, `.claude/CLAUDE.md`, the files in `.claude/rules/` that match the task, and any matching skill in `.claude/skills/`. Skip files marked "Frontend only". Check `.ai/plans/<name>/` in your start folder, then the project's own `.ai/plans/`, for the ticket or feature; those are records, not rules. If you write or update a plan, follow `.claude/rules/plans.md` in your start folder.
 2. **Shared NestJS rules:** `.claude/rules/nestjs/` in your start folder. Read `structure.md` always, and the others that match the task.
-3. **Global rules:** `~/.claude/rules/`, always `backend-structure.md`, `architecture.md` and `coding.md`.
+3. **Global rules:** `~/.claude/rules/`, always `nestjs/backend-structure.md`, `architecture.md` and `coding.md`.
 
 Also read the files in `.claude/rules/mistake-fixes/` in your start folder that match the task, if there are any. They count as shared rules.
 
