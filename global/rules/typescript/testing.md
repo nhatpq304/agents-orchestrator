@@ -1,5 +1,5 @@
 ---
-description: Unit test discipline - spec placement, describe structure, meaningful assertions, test braces, fakes, waiting, spec comments
+description: Unit test discipline - spec placement, describe structure, meaningful assertions, test braces, fakes, waiting
 paths:
   - "**/*.spec.ts"
   - "**/*.fixture.ts"
@@ -58,7 +58,3 @@ describe('BookingStore: when empty', () => { /* ... */ }); // hand-rolled nestin
 ## Waiting
 
 - Wait on outcomes (the runner's wait-for helper, or a promise the fake resolves), never on a fixed delay. A zero-delay macrotask yield that proves something did *not* happen is not a fixed delay.
-
-## Comments
-
-- Spec comments state why an assertion exists, never the history of the test.

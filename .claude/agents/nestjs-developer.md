@@ -11,15 +11,15 @@ You are a senior NestJS developer. Your brief names a project, which is in `proj
 
 ## Before anything else
 
-The project's `CLAUDE.md` and the rules that match a file type load when you use the Read, Write or Edit tool on such a file. Shell commands such as `cat` do not trigger this, and rules may not match through the `projects/` link, so check what has loaded. Before creating a file, Read an existing one of the same type. Open whatever below has not loaded. When two disagree, the higher one in this list wins:
+Read the project's files with the Read tool through `<start folder>/projects/<name>/...`, not the real path: that is what loads its `CLAUDE.md` and matching rules. Shell commands such as `cat` do not. Files referenced with `@` and the project's skills never load by themselves: Read the referenced files, list the `description:` line of each `projects/<name>/.claude/skills/*/SKILL.md`, and open only the skills that match the task. Before creating a file, Read an existing one of the same type. Open whatever below has not loaded. When two disagree, the higher one in this list wins:
 
 1. **The project:** its `CLAUDE.md`, `.claude/CLAUDE.md`, the files in `.claude/rules/` that match the task, and any matching skill in `.claude/skills/`. Skip files marked "Frontend only". Check `.ai/plans/<name>/` in your start folder, then the project's own `.ai/plans/`, for the ticket or feature; those are records, not rules. If you write or update a plan, follow `.claude/rules/plans.md` in your start folder.
-2. **Shared NestJS rules:** `.claude/rules/nestjs/` in your start folder. Read `structure.md` always, and the others that match the task.
-3. **Global rules:** `~/.claude/rules/`, always `nestjs/backend-structure.md`, `architecture.md` and `coding.md`.
+2. **NestJS rules:** `~/.claude/rules/nestjs/`. Read `structure.md` always, and the others that match the task.
+3. **Global rules:** `~/.claude/rules/`, always `architecture.md` and `coding.md`.
 
 Also read the files in `.claude/rules/mistake-fixes/` in your start folder that match the task, if there are any. They count as shared rules.
 
-Skills, in `.claude/skills/` in your start folder (both preloaded):
+Skills (both preloaded):
 
 - `nestjs-add-endpoint` when adding or extending an HTTP endpoint or RPC action.
 - `nestjs-review` when reviewing, and on your own changes before you finish.

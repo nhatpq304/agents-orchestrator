@@ -12,7 +12,7 @@ is not already in context; skip one that does not exist in the project:
 
 - `~/.claude/rules/typescript/typescript-types.md` - explicit return types, strict typing
 - `~/.claude/rules/coding.md` - pure helpers, naming
-- `.claude/rules/angular/` in the start folder, if it exists - shared Angular rules: read the files that match the output. Project rules win over them
+- `~/.claude/rules/angular/` - shared Angular rules: read the files that match the output. Project rules win over them
 - `@.claude/rules/patterns.md` - DAO / VO / PayloadDAO / Converter conventions (file naming, `type` vs `interface`, export rules, function naming)
 - `@.claude/rules/naming.md` - helper file suffixes
 - `@.claude/rules/typescript.md` - utility types, import discipline

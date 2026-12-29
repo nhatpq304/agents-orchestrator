@@ -1,7 +1,21 @@
 ---
-description: NestJS backend folder structure - one folder per feature, folders named after the file suffix, module boundaries
+description: NestJS backend structure - recognising an existing shape, folder layout and suffixes for new backends, feature boundaries
 paths:
   - "**/*.controller.ts"
+  - "**/*.use-case.ts"
+  - "**/*.behavior.ts"
+  - "**/*.handler.ts"
+  - "**/*.repository.ts"
+  - "**/backend/**/*.service.ts"
+  - "**/backend-services/**/*.service.ts"
+  - "**/data-api/**/*.service.ts"
+  - "**/gateway/**/*.service.ts"
+  - "**/service/src/**/*.service.ts"
+  - "**/engine/src/**/*.service.ts"
+  - "**/*-engine/src/**/*.service.ts"
+  - "**/*-service/src/**/*.service.ts"
+  - "**/*-backend/src/**/*.service.ts"
+  - "**/*backend-common/src/**/*.service.ts"
   - "**/*.dto.ts"
   - "**/*.entity.ts"
   - "**/backend/**/*.ts"
@@ -12,14 +26,38 @@ paths:
   - "**/*backend-common/src/**/*.ts"
 ---
 
-# Backend Structure (NestJS)
+# NestJS - Structure
 
-NestJS only: ignore this file for frontend code.
+Backend only.
 
-## When This Applies
+## Find the Shape First
 
-- **New backends, and existing ones that already use this layout**: follow this file.
-- **Existing backends with another layout**: follow the surrounding code. Do not restructure them unless asked.
+Open the feature nearest to your change and follow its shape. Never mix shapes in one backend.
+
+| Shape | Signs | Path of a request |
+|---|---|---|
+| **Single app** | `*.controller.ts` and `*.service.ts` together in a feature folder | controller -> service -> repository |
+| **Layered** | `application/`, `domain/`, `infrastructure/` folders | controller -> use case -> behavior -> repository |
+| **Gateway and service** | two apps, `gateway` and `service`, joined by a message broker | gateway controller -> RPC -> handler -> repository |
+
+## Responsibilities
+
+- **Controller:** HTTP only. Validation, guards, status codes, calling one service or use case.
+- **Service or behavior:** business rules. Knows nothing about HTTP requests or responses.
+- **Use case** (layered): one operation with one public `execute` method. Orchestrates behaviors and publishes events.
+- **Repository:** queries only, no business rules. In the layered shape, `domain` owns the interface and it is injected by token.
+- **Gateway:** owns no data. It validates, authorises, sends the message and unwraps the reply.
+
+## Dependency Injection
+
+- Constructor injection with `private readonly`.
+- Put shared `@Injectable` code in its own module and import that module. Do not list one provider in several modules.
+- Do not use `forwardRef` to hide a circular dependency. Move the shared part out.
+- Read settings through `ConfigService` or a typed config, never `process.env` inside a feature.
+
+# New Backends
+
+For new backends, and existing ones that already use this layout. In a backend with another layout, follow the surrounding code and do not restructure it unless asked.
 
 ## Layout
 
@@ -74,13 +112,16 @@ A new suffix gets a folder with its plural name.
 - `*.service.ts` holds an `@Injectable` class. A file with only functions is a `*.helper.ts`, whatever it computes (no `*.evaluator.ts`, `*.utils.ts`).
 - Follow *Function Purity* in `coding.md`: a helper that needs a service becomes a service.
 
+## Naming
+
+- Pure functions go in `*.helper.ts`, never a new `*.utils.ts`, in existing backends too.
+
 ## Feature Boundaries
 
 *Feature Module Isolation* and *Package Boundary Imports* in `architecture.md` apply. For backends that means:
 
 - Code that two features need moves to `common/<topic>/`.
 - Code that two apps need moves to a shared backend library, grouped by topic in the same way.
-- When shared code is `@Injectable`, give it its own module and import that module. Do not list the same provider in several modules.
 - One controller per feature. Two features may share a URL prefix: `@Controller('orders/changes')` can live outside the `orders` feature.
 
 ## Keep It Light

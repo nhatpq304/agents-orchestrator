@@ -1,6 +1,6 @@
 ---
 name: nestjs-review
-description: Review NestJS backend code against the project's rules, the shared NestJS rules and the global rules. Use for "review this backend change", or on your own NestJS changes before finishing. Not for Angular code.
+description: Review NestJS backend code against the project's rules and the global rules. Use for "review this backend change", or on your own NestJS changes before finishing. Not for Angular code.
 ---
 
 # Review NestJS code
@@ -12,8 +12,8 @@ Review the files in `$ARGUMENTS`. If none are given, review the backend files ch
 Read these first. Where they disagree, the higher one wins:
 
 1. The project's `CLAUDE.md` and `.claude/rules/`, except files marked "Frontend only".
-2. `.claude/rules/nestjs/` in the start folder: `structure.md` always, the others by file type.
-3. `~/.claude/rules/`: `nestjs/backend-structure.md`, `architecture.md`, `coding.md`, `typescript/testing.md` and `typescript/typescript-*.md`.
+2. `~/.claude/rules/nestjs/`: `structure.md` always, the others by file type.
+3. `~/.claude/rules/`: `architecture.md`, `coding.md`, `typescript/testing.md` and `typescript/typescript-*.md`.
 
 An existing backend that follows another layout is not a violation.
 

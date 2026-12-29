@@ -4,7 +4,7 @@ paths:
   - "**/*.component.ts"
   - "**/*.directive.ts"
   - "**/*.store.ts"
-  - "**/*.utils.ts"
+  - "**/*frontend*/**/*.utils.ts"
 ---
 
 # Angular - Naming

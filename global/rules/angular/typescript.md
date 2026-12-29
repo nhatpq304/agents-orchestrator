@@ -4,7 +4,7 @@ paths:
   - "**/*.component.ts"
   - "**/*.directive.ts"
   - "**/*.pipe.ts"
-  - "**/src/app/**/*.ts"
+  - "**/*frontend*/**/src/app/**/*.ts"
 ---
 
 # Angular - TypeScript

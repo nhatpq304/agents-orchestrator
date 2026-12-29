@@ -13,7 +13,7 @@ is not already in context; skip one that does not exist in the project:
 - `~/.claude/rules-modern/angular-class.md` - class shape, member ordering, lifecycle
 - `~/.claude/rules-modern/angular-component.md` - decorator, `input()`/`output()`, host, coerced inputs
 - `~/.claude/rules-modern/template.md` - control flow, attribute ordering, bindings
-- `.claude/rules/angular/` in the start folder, if it exists - shared Angular rules: read the files that match the output. Project rules win over them
+- `~/.claude/rules/angular/` - shared Angular rules: read the files that match the output. Project rules win over them
 - `@.claude/rules/angular.md` - project selector prefixes, project tokens, `StrOrBool`/`StrOrNum`
 - `@.claude/rules/reactive.md` - signals, `takeUntilDestroyed`
 - `@.claude/rules/naming.md` - reactive `$` suffix, helper suffixes

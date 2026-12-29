@@ -21,7 +21,7 @@ paths:
 
 # NestJS - Testing
 
-Backend only. Structure, assertions and fakes are in the global `testing.md`.
+Backend only. Structure, assertions and fakes are in the global `typescript/testing.md`.
 
 - Check the runner (Jest or Vitest) and its version before using a flag or mock API.
 - **Business layer:** test the rules and each error with the repository faked. Use `new` directly when the class has few dependencies; use `Test.createTestingModule` when it needs Nest.

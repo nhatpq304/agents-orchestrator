@@ -3,11 +3,11 @@ description: Angular three-layer architecture - DAO, VO, converters, utils, HTTP
 paths:
   - "**/*.dao.ts"
   - "**/*.dao.d.ts"
-  - "**/*.model.ts"
-  - "**/*.model.d.ts"
-  - "**/*.converter.ts"
-  - "**/*.utils.ts"
-  - "**/src/app/core/**/*.ts"
+  - "**/*frontend*/**/*.model.ts"
+  - "**/*frontend*/**/*.model.d.ts"
+  - "**/*frontend*/**/*.converter.ts"
+  - "**/*frontend*/**/*.utils.ts"
+  - "**/*frontend*/**/src/app/core/**/*.ts"
 ---
 
 # Angular - Architecture

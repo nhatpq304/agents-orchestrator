@@ -41,9 +41,9 @@ Every `*.scss` / `*.css` / `*.sass` file:
 - `~/.claude/rules/styles/styles.md`
 - `@.claude/rules/scss.md`
 
-**Shared Angular rules, if the start folder has `.claude/rules/angular/`:**
+**Shared Angular rules, in `~/.claude/rules/angular/`:**
 
-For each reviewed file, apply every file there whose `paths` match it. They win over the `~/.claude/` rules, and project-local rules win over them.
+For each reviewed file, apply every file there whose `paths` match it. They win over the other `~/.claude/` rules, and project-local rules win over them.
 A pattern below marked **Project** also applies when the shared file of the same topic has the rule (`architecture.md` there covers `patterns.md`).
 
 **In addition, apply the following based on the reviewed file's type:**

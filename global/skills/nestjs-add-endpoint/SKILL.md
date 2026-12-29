@@ -5,7 +5,7 @@ description: Use when adding or extending an HTTP endpoint or RPC action in a Ne
 
 # Add a NestJS endpoint
 
-Rules live in `.claude/rules/nestjs/` in the start folder. The project's own rules win over them. This skill is the order of work.
+Rules live in `~/.claude/rules/nestjs/`. The project's own rules win over them. This skill is the order of work.
 
 ## 1. Settle the contract
 
@@ -29,7 +29,7 @@ When extending an endpoint, follow each new field through every type on the path
 
 ## 4. Test
 
-Cover the business rule, each error case, and rejected input. See `testing.md`.
+Cover the business rule, each error case, and rejected input. See `~/.claude/rules/nestjs/testing.md`.
 
 ## 5. Check callers
 

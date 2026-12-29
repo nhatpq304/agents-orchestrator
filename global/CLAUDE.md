@@ -27,7 +27,7 @@ Project-local rules (from a project's `CLAUDE.md` or `.claude/rules/`) **overrid
 
 ## Rules
 - Files in `~/.claude/rules/` load by themselves.
-- Angular rules are opt-in. A project imports exactly one tier from its `CLAUDE.md`: `~/.claude/rules-modern/` (17+) or `~/.claude/rules-legacy/` (16 and below). Templates are in `~/.claude/templates/`.
+- Angular version tiers are opt-in. A project imports exactly one tier from its `CLAUDE.md`: `~/.claude/rules-modern/` (17+) or `~/.claude/rules-legacy/` (16 and below). Templates are in `~/.claude/templates/`.
 
 ## Git
 - Conventional commit format: feat:, fix:, chore:, refactor:

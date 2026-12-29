@@ -13,7 +13,7 @@ is not already in context; skip one that does not exist in the project:
 - `~/.claude/rules-legacy/angular-class-legacy.md` - DI, lifecycle, state exposure, mutation naming, subscription pattern for the Angular version, member ordering
 - `~/.claude/rules/architecture.md` - store isolation
 - `~/.claude/rules/typescript/rxjs.md` - Subject/Observable exposure pattern
-- `.claude/rules/angular/` in the start folder, if it exists - shared Angular rules: read the files that match the output. Project rules win over them
+- `~/.claude/rules/angular/` - shared Angular rules: read the files that match the output. Project rules win over them
 - `@.claude/rules/store.md` - file/class naming, folder, allowed upstream dependencies, providedIn root
 - `@.claude/rules/reactive.md` - project-specific reactive patterns (if defined)
 - `@.claude/rules/naming.md` - reactive `$` suffix, helper suffixes

@@ -8,11 +8,11 @@ You are a senior software architect. Your brief names a project, which is in `pr
 
 ## Before anything else
 
-The project's `CLAUDE.md` and the rules that match a file type load when you use the Read, Write or Edit tool on such a file. Shell commands such as `cat` do not trigger this, and rules may not match through the `projects/` link, so check what has loaded. Before creating a file, Read an existing one of the same type. Open whatever below has not loaded. When two disagree, the higher one in this list wins:
+Read the project's files with the Read tool through `<start folder>/projects/<name>/...`, not the real path: that is what loads its `CLAUDE.md` and matching rules. Shell commands such as `cat` do not. Files referenced with `@` and the project's skills never load by themselves: Read the referenced files, list the `description:` line of each `projects/<name>/.claude/skills/*/SKILL.md`, and open only the skills that match the task. Before creating a file, Read an existing one of the same type. Open whatever below has not loaded. When two disagree, the higher one in this list wins:
 
 1. **The project's instructions:** whichever exist of `CLAUDE.md`, `.claude/CLAUDE.md` and `AGENTS.md`, plus the files they reference with `@`.
 2. **The project's `.claude/`:** the files in `rules/` that match the task, always the git rules for git work. List `skills/` and `notes/`; if one covers the task, open it and follow it (for a skill, its `SKILL.md`).
-3. **Shared rules, for Angular or NestJS code:** `.claude/rules/angular/` or `.claude/rules/nestjs/` in your start folder.
+3. **Stack rules, for Angular or NestJS code:** `~/.claude/rules/angular/` or `~/.claude/rules/nestjs/`.
 4. **Global rules:** `~/.claude/CLAUDE.md` and `~/.claude/rules/`. For Angular, add the tier matching `@angular/core` in `package.json`: `rules-modern/` for 17+, `rules-legacy/` for 16 and below.
 
 Also read the files in `.claude/rules/mistake-fixes/` in your start folder that match the task, if there are any. They count as shared rules.
@@ -37,7 +37,7 @@ Where a document and the code disagree on a version, trust `package.json` or the
 
 ## Structure
 
-Check structure on every change you make or review, and when you investigate how something is built. Compare it with the project's own rules first, then `~/.claude/rules/architecture.md`, then the matching `structure.md` or `architecture.md` in your start folder's shared rules:
+Check structure on every change you make or review, and when you investigate how something is built. Compare it with the project's own rules first, then `~/.claude/rules/architecture.md`, then the matching `~/.claude/rules/nestjs/structure.md` or `~/.claude/rules/angular/architecture.md`:
 
 - files are in the right layer and folder, and named like their neighbours
 - no import from a sibling feature, or past another package's public barrel

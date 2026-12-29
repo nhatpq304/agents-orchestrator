@@ -42,9 +42,9 @@ Avoid deeply nested branches. Two levels of `if` / `for` / `while` nesting is no
 
 ## Code Comments
 
-- Write self-explanatory code first - a well-named method or variable is always preferred over a comment.
-- Add JSDoc / docstrings only on `public` methods and properties that form a shared API.
-- Never use inline comments to explain *what* code does - only use them to explain *why* a non-obvious decision was made.
+- **Never write comments in code**, including JSDoc and docstrings. The only exception is a `TODO` comment.
+- Make the code explain itself: use a well-named method or variable instead. Put a non-obvious *why* in the commit message or PR description.
+- Leave existing comments alone unless the code they describe changes.
 - No commented-out code in commits.
 
 ## Naming

@@ -24,6 +24,7 @@ This document describes a structured Claude Code (Anthropic's CLI assistant) set
 │   ├── angular-review-fix.md
 │   └── angular-review-legacy-fix.md
 ├── rules/                             (universal, auto-load, subfolders included)
+│   ├── angular/
 │   ├── nestjs/
 │   ├── styles/
 │   └── typescript/
@@ -38,12 +39,14 @@ This document describes a structured Claude Code (Anthropic's CLI assistant) set
 │   ├── angular-review/
 │   ├── angular-review-legacy/
 │   ├── angular-review-arch-3-layers/
+│   ├── nestjs-add-endpoint/
+│   ├── nestjs-review/
 │   ├── coding-discipline/
 │   └── planning-discipline/
 ├── templates/
 │   ├── modern-angular-project.CLAUDE.md
 │   └── legacy-angular-project.CLAUDE.md
-└── settings.json                      (permissions.deny, permissions.additionalDirectories, model)
+└── settings.json                      (permissions.deny, permissions.additionalDirectories, model, statusline)
 
 {project}/.claude/
 ├── CLAUDE.md                          (imports modern Angular rules, lists project rules)
@@ -65,14 +68,15 @@ Before this setup takes effect, the following must exist on the developer's mach
 
 ### 1. Claude Code installation
 
-Install the Claude Code CLI per Anthropic's documentation.
+Install the Claude Code CLI per Anthropic's documentation. The status line script (`statusline-command.sh`) also needs `jq` on the `PATH`; without it, most values are empty.
 
 ### 2. Global universal rules at `~/.claude/rules/`
 
 Auto-loaded coding and language conventions:
 
-- `architecture.md`, `coding.md`, `file-naming.md`
-- `nestjs/`: `backend-structure.md`
+- `architecture.md`, `coding.md`, `file-naming.md`, `human-writing.md`
+- `angular/`: `architecture.md`, `naming.md`, `reactive.md`, `scss.md`, `store.md`, `typescript.md`
+- `nestjs/`: `api.md`, `messaging.md`, `persistence.md`, `structure.md`, `testing.md`
 - `styles/`: `styles.md`
 - `typescript/`: `rxjs.md`, `testing.md`, `typescript-classes.md`, `typescript-naming.md`, `typescript-style.md`, `typescript-types.md`
 
@@ -84,11 +88,12 @@ Opt-in via each project's `CLAUDE.md`:
 
 ### 4. Global skills at `~/.claude/skills/`
 
-Generators and reviewers for Angular work:
+Generators and reviewers for Angular and NestJS work:
 
 - **Modern Angular (17+)** - `angular-gen-component/`, `angular-gen-store/`, `angular-review/`
 - **Legacy Angular (≤16)** - `angular-gen-component-legacy/`, `angular-gen-store-legacy/`, `angular-review-legacy/`
 - **Version-agnostic** - `angular-gen-converter/`, `angular-review-arch-3-layers/`
+- **NestJS** - `nestjs-add-endpoint/`, `nestjs-review/`
 - **General** - `coding-discipline/`, `planning-discipline/`
 
 ### 5. Global slash commands at `~/.claude/commands/`
@@ -98,7 +103,7 @@ Generators and reviewers for Angular work:
 
 ### 6. Global settings at `~/.claude/settings.json`
 
-User-level Claude Code configuration. Expected entries: `permissions.deny` for destructive bash commands, `permissions.additionalDirectories` to pre-approve out-of-project paths (notably `~/.claude/rules-modern/` and `~/.claude/rules-legacy/` so projects that `@import` them don't prompt every session), model preference.
+User-level Claude Code configuration. Expected entries: `permissions.deny` for destructive bash commands, `permissions.additionalDirectories` to pre-approve out-of-project paths (notably `~/.claude/rules-modern/` and `~/.claude/rules-legacy/` so projects that `@import` them don't prompt every session), model preference, status line.
 
 ### 7. Verification
 

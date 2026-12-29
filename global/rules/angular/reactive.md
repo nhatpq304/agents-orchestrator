@@ -4,7 +4,7 @@ paths:
   - "**/*.component.ts"
   - "**/*.directive.ts"
   - "**/*.store.ts"
-  - "**/src/app/**/*.service.ts"
+  - "**/*frontend*/**/src/app/**/*.service.ts"
 ---
 
 # Angular - Reactive
