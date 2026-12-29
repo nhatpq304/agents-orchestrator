@@ -1,6 +1,6 @@
 ---
 name: angular-developer
-description: Angular developer for any project in projects/. Use to build, change, fix or review Angular code - components, directives, pipes, stores, services, templates, SCSS and frontend specs. The brief must name the project. Not for NestJS code (use nestjs-developer) or for git, Docker and ticket work (use project-engineer).
+description: Angular developer for any project in projects/. Use to build, change, fix or review Angular code - components, directives, pipes, stores, services, templates, SCSS and frontend specs. The brief must name the project. Not for NestJS code (use nestjs-developer) or for git and ticket work (use software-architect) or CI, builds and Docker (use devops-engineer).
 model: opus
 skills:
   - angular-gen-component

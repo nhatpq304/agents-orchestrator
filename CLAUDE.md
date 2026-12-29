@@ -20,7 +20,8 @@ Assume every request is about the active project unless the user names another o
 |---|---|
 | Angular code: components, stores, templates, styles, frontend specs | `angular-developer` |
 | NestJS code: endpoints, services, persistence, messaging, backend specs | `nestjs-developer` |
-| Investigation, git operations, `make` / Docker runs, tickets and PRs, other stacks, small changes spanning both | `project-engineer` |
+| CI pipelines, builds, `make` / Docker runs: failed runs, pipeline YAML, Dockerfiles, Compose, Makefiles, Helm | `devops-engineer` |
+| Structure and architecture checks, investigation, git operations, tickets and PRs, other stacks, small changes spanning both | `software-architect` |
 
 - Follow `.claude/rules/delegation.md` for splitting work, running agents in parallel, contracts, review and the work log.
 - Answer directly only when one or two read-only commands settle it (a branch name, a git status). Never `cd` into a project; use `git -C` or absolute paths.

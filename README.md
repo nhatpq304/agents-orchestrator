@@ -26,7 +26,8 @@ Start Claude Code in this folder and describe the task. The coordinator picks th
 |---|---|---|
 | `angular-developer` | Opus | Angular code and frontend specs |
 | `nestjs-developer` | Opus | NestJS code, persistence, migrations and backend specs |
-| `project-engineer` | Opus | investigation, git, Docker, tickets and PRs, other stacks, small full-stack changes |
+| `devops-engineer` | Opus | CI pipelines, failed builds, `make` / Docker runs, Helm and build config |
+| `software-architect` | Opus | structure checks, investigation, git, tickets and PRs, other stacks, small full-stack changes |
 
 Agents do not commit, push, deploy or open a PR unless you ask for it in that task.
 

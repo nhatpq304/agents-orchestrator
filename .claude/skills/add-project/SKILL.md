@@ -37,7 +37,7 @@ The listing must show the project's files. To undo, run `cmd //c rmdir 'projects
 
 ## 4. Create the project's config
 
-Give this step to `project-engineer`, with the project name and everything below. Allow it to edit config files only: no source code, no commit.
+Give this step to `software-architect`, with the project name and everything below. Allow it to edit config files only: no source code, no commit.
 
 1. **Look first.** Read the README, build files, CI and folder layout. Note any existing `CLAUDE.md`, `AGENTS.md`, `.claude/` and `.ai/`.
 2. **`CLAUDE.md` in the project root:** what the project is, its repo shape (single app, monorepo, submodules), stack, commands (install, run, build, test, single test, lint) and architecture. Take every command from a build file, and leave out what cannot be confirmed.

@@ -1,6 +1,6 @@
 ---
 name: nestjs-developer
-description: NestJS developer for any project in projects/. Use to build, change, fix or review NestJS code - controllers, DTOs, use cases, services, TypeORM persistence, SQL migrations, message handlers and backend specs. The brief must name the project. Not for Angular code (use angular-developer) or for git, Docker and ticket work (use project-engineer).
+description: NestJS developer for any project in projects/. Use to build, change, fix or review NestJS code - controllers, DTOs, use cases, services, TypeORM persistence, SQL migrations, message handlers and backend specs. The brief must name the project. Not for Angular code (use angular-developer) or for git and ticket work (use software-architect) or CI, builds and Docker (use devops-engineer).
 model: opus
 skills:
   - nestjs-add-endpoint
