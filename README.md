@@ -35,7 +35,7 @@ Agents do not commit, push, deploy or open a PR unless you ask for it in that ta
 |---|---|
 | `/add-project` | link and configure a project |
 | `/docker-prune` | stop all containers and prune Docker, for the whole machine |
-| `/review-mistakes` | turn the mistake logs into rules and mark them done |
+| `/review-mistakes` | turn the mistake logs into rules, merged into existing ones where possible, and mark them done |
 
 ## Local files
 
@@ -58,7 +58,7 @@ CLAUDE.md              coordinator instructions
   rules/mistakes-log.md  how agents submit mistakes and where they are recorded
   rules/no-names.md    keeps real names out of committed files
   rules/plans.md       where plans go, how they are named and what they contain
-  rules/mistake-fixes/ rules made from the mistake logs by `/review-mistakes`
+  rules/mistake-fixes/ rules from the mistake logs that fit no existing rule
   skills/              skills listed above
 global/                copy of the global config, laid out like `~/.claude/`; Claude does not load it from here
   CLAUDE.md            global instructions
