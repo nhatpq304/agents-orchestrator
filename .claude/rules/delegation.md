@@ -55,6 +55,7 @@ Say this in each brief:
 An agent's "done" is a claim. Do not start a task that depends on it, commit, or report it as done until its outcome is reviewed.
 
 - The coordinator reviews by default: read the actual diff, not only the report, and compare it with the brief, the plan and the contract. Confirm that the check named in the brief ran and passed.
+- Reject logic the brief did not ask for, such as a guard for an edge case nobody mentioned, even when it is correct. Send it back to be removed and have the case reported instead.
 - Give the review to another agent when the diff is large, risky (migrations, auth, data loss) or needs stack knowledge. Never use the agent that wrote it. Give it the diff, the plan and the contract, not your own opinion, and tell it not to edit.
 - For an investigation, check the evidence behind the conclusions the next step relies on.
 - If the review finds a problem, send it back to the same agent, then review the fix. The next step waits.
