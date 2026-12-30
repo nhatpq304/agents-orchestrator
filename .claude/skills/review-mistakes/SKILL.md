@@ -43,7 +43,6 @@ Check the claimed cause against the code or config before writing a rule from it
 
 - When merging, follow the style and length of the file you merge into, and put the fix next to the line it belongs to. The next points are for `mistake-fixes/`.
 - One file per topic, such as `shell-commands.md` or `test-runs.md`, not per log. Create a file only when no existing one fits.
-- Merge rules that overlap, and correct or remove one that a newer entry proves wrong.
 - Start each rule with when it applies, such as "Before writing a DTO" or "Before running `az`", and put the check before the action. Write a rule for after the error only when nothing could have prevented it.
 - Give each rule its own heading: when and what to do, the reason in one or two sentences, then a short wrong/right example when a command or code shows it better. Leave out the story of the mistake.
 - Run or check an example before you add it, and use invented names in it.
@@ -71,7 +70,20 @@ description: <topic> - <what the rules cover>
 ```
 ````
 
-## 4. Mark the logs
+## 4. Compare with the existing rules
+
+Compare every rule in `mistake-fixes/`, old and new, with the others there and with the places listed in step 2:
+
+| Found | Do |
+|---|---|
+| The same rule in two places | keep the one agents read first for that task, and remove the other |
+| A `mistake-fixes/` rule whose topic now has a file elsewhere | merge it there and remove it here |
+| Two rules that contradict each other | keep the one the code, the config or the user's latest decision supports; ask the user when that does not settle it |
+| A rule that is out of date | correct or remove it |
+
+Delete a `mistake-fixes/` file when its last rule is gone, and update the `Resolved:` lines that name a rule you moved or removed. Changes outside this repo's `.claude/rules/` still need a yes first.
+
+## 5. Mark the logs
 
 Add a line under each reviewed entry:
 
@@ -79,10 +91,10 @@ Add a line under each reviewed entry:
 
 Take the time from `date '+%Y-%m-%d %H:%M %z'`.
 
-- When every entry in a log is resolved, rename it from `{name}.md` to `{name}.done.md`. Never overwrite an existing file.
-- When any entry is unresolved, keep the name. The next review handles only entries without a `Resolved` line.
 - An entry that needs the user's decision stays unresolved until they decide.
+- At the end of the review, rename every reviewed log from `{name}.md` to `{name}.done.md`. Never overwrite an existing file.
+- If a log still has unresolved entries, first move them, unchanged, to one new log for the project: `.ai/mistakes/{project}/{datetime}-open.md`, with a `From:` line under each heading that names the old log. If the project's only open log is already an `-open.md` file and nothing in it was resolved, leave it as it is.
 
-## 5. Report
+## 6. Report
 
-List the rules merged, added, changed or removed with their files, the logs marked done, the entries still unresolved and why, and the changes that need the user's decision. Do not commit unless asked.
+List the rules merged, added, changed or removed with their files, the overlaps and contradictions found, the logs marked done, the entries still unresolved and why, and the changes that need the user's decision. Do not commit unless asked.
