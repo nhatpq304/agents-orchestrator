@@ -41,6 +41,7 @@ Project-local rules (from a project's `CLAUDE.md` or `.claude/rules/`) **overrid
 - Use the simplest rule that works. Report edge cases I did not mention; do not code for them.
 - Ask only when the answer changes what gets built. Otherwise state the assumption and continue.
 - For multi-step work, show me the plan and wait for approval before writing code.
+- After changing code, run `npx prettier --write` on the changed files if the project uses Prettier, before lint and tests. Never format the whole project; keep any older lines it reformats.
 - Run the tests for what you changed, once. Run the affected projects' full suites once at the end.
 - Do not benchmark, compare old and new, or re-run passing tests unless I ask.
 - For a hard-to-reproduce bug or a risky change such as a migration, check as much as needed.

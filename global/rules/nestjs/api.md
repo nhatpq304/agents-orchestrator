@@ -36,6 +36,30 @@ Backend only.
 ## Input
 
 - Every body, query and param has a class with `class-validator` decorators. A plain `type` is erased at runtime and is not validated.
+- A subclass that redeclares a property with its own validator must repeat every validator that property needs: `class-validator` drops the parent's ordinary ones, and invalid input is accepted without an error. Properties it does not redeclare keep theirs. Cover each rule with an invalid value in a spec.
+
+  ```ts
+  class OrderKeyParams {
+    @IsString()
+    @IsNotEmpty()
+    key: string;
+  }
+
+  // Wrong: only @IsIn runs
+  class ExportKeyParams extends OrderKeyParams {
+    @IsIn(EXPORT_KEYS)
+    key: string;
+  }
+
+  // Right: a standalone class with every validator
+  class ExportKeyParams {
+    @IsString()
+    @IsNotEmpty()
+    @IsIn(EXPORT_KEYS)
+    key: string;
+  }
+  ```
+
 - Import a DTO class with a normal `import`, never `import type`: the class is erased at runtime and validation is skipped.
 - `@Body() items: ItemDto[]` does not validate the items. Use `new ParseArrayPipe({ items: ItemDto })` or a class that wraps the array.
 - Check how the app sets up `ValidationPipe` (global in `main.ts` or per route) before relying on it. With `whitelist`, a field without a decorator is dropped silently; with `forbidNonWhitelisted`, it is rejected.

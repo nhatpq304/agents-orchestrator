@@ -14,6 +14,7 @@ paths:
 - No `any`. Use `unknown` for uncertain types; `Record<string, unknown>` for unknown objects.
 - No empty `{}` - use `Record<string, never>` instead.
 - **Prefer `type` over `interface`** for object shapes and unions. Use `interface` only when declaration merging is genuinely required (e.g. augmenting a library's ambient types).
+  - **Exception:** the project's ESLint config wins. Check `consistent-type-definitions` before you apply this rule or report it in a review: its default requires `interface`.
 - **Derive types from existing ones.** Before declaring a new type, check whether it can be expressed using built-in utility types: `Omit`, `Pick`, `Partial`, `Required`, `Readonly`, `Record`, `Exclude`, `Extract`, `NonNullable`, `ReturnType`, `Parameters`, `Awaited`. A derived type stays in sync when the source changes; a duplicated one doesn't.
 - **Derive types from values** via `typeof` when a constant is the source of truth:
   `type Status = (typeof StatusConst)[keyof typeof StatusConst]`
